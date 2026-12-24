@@ -21,7 +21,7 @@ fn main() -> ExitCode {
         }
     };
     if check {
-        return match glyph_atlas_generator::check() {
+        return match glyph_atlas_generator::check(&glyph_atlas_generator::root()) {
             None => ExitCode::SUCCESS,
             Some(why) => {
                 eprintln!("{why}");

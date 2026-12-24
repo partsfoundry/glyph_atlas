@@ -230,12 +230,13 @@ pub fn outputs() -> Vec<(&'static str, Vec<u8>)> {
 }
 
 /// The first difference between the checked-in tables and what this tool makes now, described in
-/// glyphs and pixels, or `None` when every table is byte-identical.
+/// glyphs and pixels, or `None` when every table is byte-identical. The checked-in files are read
+/// under `at`; the fonts are read under [`root`].
 ///
 /// Name: provisional.
-pub fn check() -> Option<String> {
+pub fn check(at: &std::path::Path) -> Option<String> {
     for (path, want) in outputs() {
-        let got = match std::fs::read(root().join(path)) {
+        let got = match std::fs::read(at.join(path)) {
             Ok(b) => b,
             Err(e) => return Some(format!("{path}: {e}")),
         };

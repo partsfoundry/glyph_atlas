@@ -8,3 +8,7 @@
 # refused too, so this list can only shrink by a diff that says why. The old `<file>:<line> #
 # <reason>` form is still read, with a warning, until helpers/mutants_exempts_convert.py in the
 # template rewrites it.
+crates/glyph_atlas/src/blend.rs: delete match arm 0 in blend # the fast path for coverage 0 returns bg, and the general mix at a = 0 is (b * 255 + 127) / 255 = b in linear light, which to_srgb returns as the same code (every code round-trips, the_linear_table_rises_and_round_trips), so deleting the arm changes the work, not the answer
+crates/glyph_atlas/src/blend.rs: delete match arm u8::MAX in blend # the fast path for coverage 255 returns fg, and the general mix at a = 255 is (f * 255 + 127) / 255 = f in linear light, which to_srgb returns as the same code (every code round-trips), so deleting the arm changes the work, not the answer
+crates/glyph_atlas/src/blend.rs: replace | with ^ in blend (2 mutants) # each channel() result is masked to its own byte (16, 8, 0) before the three are combined, so or and xor give the same word
+tools/glyph_atlas_generator/src/lib.rs: replace <impl OutlinePen for Pen>::curve_to with () # TrueType outlines hold no cubic curve, so skrifa never calls curve_to for the vendored fonts

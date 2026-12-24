@@ -8,8 +8,9 @@
 //! pixel that shows up later on a screen.
 
 #[test]
+#[cfg_attr(miri, ignore = "reads files, which Miri isolation refuses")]
 fn the_checked_in_atlas_is_what_the_generator_makes() {
-    if let Some(why) = glyph_atlas_generator::check() {
+    if let Some(why) = glyph_atlas_generator::check(&glyph_atlas_generator::root()) {
         panic!(
             "{why}\n\nIf the change is deliberate, regenerate with \
              `cargo run --manifest-path tools/glyph_atlas_generator/Cargo.toml` and commit the \
