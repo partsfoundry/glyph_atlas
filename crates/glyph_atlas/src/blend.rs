@@ -9,7 +9,9 @@ use crate::SRGB_TO_LINEAR;
 /// whose linear value is nearest. 0 is exactly `bg` and 255 exactly `fg`.
 ///
 /// Integer only, and the way back searches the same table, so no second table can disagree with
-/// the first. Why linear light is in nifeos/record:notes/glyphs/glyph-atlas.md.
+/// the first. The mix is in linear light because sRGB codes are not proportional to light: mixing
+/// the codes would make light text on a dark ground look bolder than its outline, and dark text on
+/// light look thinner. Half coverage of white on black is half the light, which is code 188.
 ///
 /// ```
 /// use glyph_atlas::blend;
@@ -22,8 +24,8 @@ use crate::SRGB_TO_LINEAR;
 ///
 /// Name: provisional.
 pub const fn blend(fg: u32, bg: u32, coverage: u8) -> u32 {
-    // Most of a screen is background or solid ink, and the kernel test runs this for every pixel
-    // of the scanout; the two ends are also the two values the arithmetic below must return exactly.
+    // Most of a screen is background or solid ink, and a caller runs this for every pixel; the two
+    // ends are also the two values the arithmetic below must return exactly.
     match coverage {
         0 => return bg,
         u8::MAX => return fg,

@@ -107,7 +107,7 @@ fn the_linear_table_rises_and_round_trips() {
 /// **The rows the line renditions use are the font's**: the underline sits one row under the
 /// baseline (`post`: -130 units, 90 thick) and the strikeout six rows above it (`OS/2`: 530
 /// units, 102 thick), at 22 pixels per em. Pinned as numbers because nothing else in this crate
-/// would notice them move, and the terminal draws its lines on them.
+/// would notice them move, and a renderer draws its lines on them.
 #[test]
 fn the_line_rows_are_the_fonts() {
     assert_eq!((ASCENT, UNDERLINE_ROW, STRIKETHROUGH_ROW), (20, 21, 14));
@@ -139,8 +139,8 @@ fn a_pixel_is_its_coverage_blended_channel_by_channel() {
 }
 
 /// **A value exactly between two codes rounds to the lower**, as [`to_srgb`]'s doc says, and a
-/// value nearer either code rounds to that one. Ties are rare in a blend but deterministic, and the
-/// three witnesses must agree on them too.
+/// value nearer either code rounds to that one. Ties are rare in a blend but deterministic, so
+/// every caller gets the same answer for them.
 #[test]
 fn a_tie_rounds_to_the_lower_code() {
     let tie = (1..255)

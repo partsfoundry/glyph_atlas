@@ -15,16 +15,17 @@ use crate::{CELL_H, CELL_W, FIRST, GLYPHS, LAST, blend};
 /// Name: provisional.
 pub struct Face(pub(crate) &'static [u8]);
 
-/// The regular face, the one the terminal draws with.
+/// The regular face, the one for plain text.
 ///
 /// Name: provisional.
 pub static REGULAR: Face = Face(include_bytes!("../coverage/regular.coverage"));
-/// The bold face, for SGR 1.
+/// The bold face, for attribute 1 of Select Graphic Rendition (SGR), the terminal escape sequence
+/// that sets how text looks.
 ///
 /// Name: provisional.
 pub static BOLD: Face = Face(include_bytes!("../coverage/bold.coverage"));
-/// The italic face, DejaVu's Oblique (§166 (the rasteriser dependency, and whether the glyph
-/// atlas ships one face or four)), for SGR 3.
+/// The italic face, for SGR 3. DejaVu Sans Mono has no true italic, so this is its Oblique face,
+/// which keeps every glyph on the same cell boundary.
 ///
 /// Name: provisional.
 pub static OBLIQUE: Face = Face(include_bytes!("../coverage/oblique.coverage"));
@@ -52,7 +53,7 @@ impl Face {
     }
 
     /// **The color `ch`'s cell shows at `(x, y)`**: `fg` over `bg` by the glyph's coverage there.
-    /// The terminal paints with this, the kernel test predicts with it and the host grades with it.
+    /// A renderer paints with this, and a test that predicts its picture calls it too.
     ///
     /// Name: provisional.
     pub fn cell_pixel(&self, ch: char, x: u32, y: u32, fg: u32, bg: u32) -> u32 {

@@ -8,17 +8,14 @@ license = "MIT OR Apache-2.0"
 repository = "https://github.com/partsfoundry/glyph_atlas"
 description = "Anti-aliased monospace glyphs as coverage tables, with an integer blend in linear light"
 
-# The anti-aliased font (milestone 142 (a text display good enough that people use it instead of a
-# GUI) increment 3, §104 (the rich-text font is DejaVu Sans Mono, and the palette is Solarized),
-# §166 (the rasteriser dependency, and whether the glyph atlas ships one face or four)): DejaVu Sans
-# Mono's four faces as coverage tables, one byte a pixel, and the pure function from a character
-# cell to a color. The rasteriser runs at build time, in tools/glyph_atlas_generator, so nothing
-# here parses a font or touches a float: a glyph is a slice of a `static` and drawing one is a
-# lookup and a blend, which is what lets the terminal, the kernel test and the host scanout check
-# keep computing the same picture independently, exactly as they did over `bitmap_font`.
+# DejaVu Sans Mono's four faces as coverage tables, one byte a pixel, and the pure function from a
+# character cell to a color. The rasterizer runs at build time, in tools/glyph_atlas_generator, so
+# nothing here parses a font or touches a float: a glyph is a slice of a `static`, and drawing one is
+# a lookup and a blend. No dependencies.
 #
-# No dependencies. The fonts' license (Bitstream Vera and Arev, DejaVu's changes public domain) is
-# in vendor/dejavu/LICENSE, and vendor/README.md registers the table as third-party data.
+# The tables are a rendering of the DejaVu fonts, whose license is in THIRD-PARTY-NOTICES.md at the
+# root of the repository. If this crate is published, its `include` list carries that notice and the
+# license.
 
 [lints.rust]
 missing_docs = "deny"

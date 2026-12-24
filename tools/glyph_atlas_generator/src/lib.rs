@@ -1,14 +1,14 @@
-//! **The atlas generator**: DejaVu Sans Mono's outlines in, `crates/glyph_atlas`'s coverage tables
-//! out (milestone 142 (a text display good enough that people use it instead of a GUI) increment
-//! 3). It runs on the host, once, and its output is checked in, so the three-party proof of
-//! on-screen text (the terminal draws, the kernel predicts, the host grades) is table lookups. The
-//! table is on the verification path and this tool is not; `tests/regenerate.rs` holds the table
-//! to this tool's output byte for byte. §166 (the rasteriser dependency, and whether the glyph
-//! atlas ships one face or four) and the determinism appendix fix three choices, not to be
-//! re-litigated here: `skrifa` plus `ab_glyph_rasterizer` 0.1.10; grayscale coverage, never
-//! subpixel; and `u8` coverage at the boundary ([`quantize`]), never `f32`. See nifeos/record:notes/glyphs.md.
+//! **The atlas generator**: DejaVu Sans Mono's outlines in, the coverage tables of
+//! `crates/glyph_atlas` out. It runs on the host, and its output is checked in, so drawing text
+//! is a table lookup. `tests/regenerate.rs` holds the checked-in tables to this tool's output byte
+//! for byte. Three choices keep that output the same on every host: `skrifa` for the outlines plus
+//! `ab_glyph_rasterizer` 0.1.10 to draw them; grayscale coverage, never subpixel; and `u8` coverage
+//! at the boundary ([`quantize`]), never `f32`. The measurements behind them are in
+//! [`docs/glyph-atlas.md`](https://github.com/partsfoundry/glyph_atlas/blob/main/docs/glyph-atlas.md).
 //!
-//! Name: provisional, for the crate and every item in it. calef names things.
+//! Name: provisional, for the crate and every item in it. Considered `glyph_atlas_builder` (a
+//! builder reads as a Rust builder type) and `font_rasteriser` (says how, not what it makes).
+//! calef names things.
 
 use ab_glyph_rasterizer::{Point, Rasterizer, point};
 use glyph_atlas::{ASCENT, CELL_H, CELL_W, FIRST, GLYPHS, LAST, PIXELS_PER_EM};
@@ -192,15 +192,16 @@ pub fn tables() -> Vec<(&'static str, Vec<u8>)> {
 pub const LINEAR_PATH: &str = "crates/glyph_atlas/src/linear.rs";
 
 /// **The sRGB-to-linear table as Rust source**: each of the 256 sRGB codes as linear light scaled
-/// to `u16::MAX`, by IEC 61966-2-1's curve, rounded to nearest. Computed here in `f64` so the
+/// to `u16::MAX`, by the curve of IEC (International Electrotechnical Commission) 61966-2-1, rounded
+/// to nearest. Computed here in `f64` so the
 /// runtime crate does no floating point: `glyph_atlas::blend` only indexes the table and searches
 /// it. `powf` is the platform's, so a host whose `pow` rounds differently at one of these 256
 /// points fails the regenerate gate rather than shipping a different table.
 ///
 /// Name: provisional.
 pub fn linear_source() -> String {
-    // The header is a template file, not a string here, because `script/names` and the
-    // module-block ratchet would read its doc-comment and `pub` lines as this file's own.
+    // The header is a template file, not a string here, so a tool that reads this file for doc
+    // comments and `pub` items does not take the header's lines for this file's own.
     let mut out = String::from(include_str!("linear_header.txt"));
     for row in 0..32 {
         out.push_str("   ");

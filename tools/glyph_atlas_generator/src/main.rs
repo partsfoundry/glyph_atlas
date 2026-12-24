@@ -1,6 +1,6 @@
 //! Write `crates/glyph_atlas`'s coverage tables from the vendored fonts, or with `--check` say
-//! whether the checked-in ones are what this tool makes. The gate is `tests/regenerate.rs`, which
-//! `cargo xtask test` runs; `--check` is the same comparison for a person at a prompt.
+//! whether the checked-in ones are what this tool makes. `cargo test` makes the same comparison, in
+//! `tests/regenerate.rs`; `--check` is for a person at a prompt.
 //!
 //! ```text
 //! cargo run --manifest-path tools/glyph_atlas_generator/Cargo.toml            # regenerate
