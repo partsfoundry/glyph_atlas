@@ -1,0 +1,19 @@
+name: fuzz
+on:
+  schedule:
+    - cron: '45 6 * * 2'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fuzz-glyph_atlas:
+    uses: partsfoundry/crate-workflows/.github/workflows/fuzz.yml@894ab0b3168d3c16732504d09461661967a17da0 # v36
+    with:
+      manifest-path: crates/glyph_atlas/Cargo.toml
+      # Crash inputs are public. Set true only for a crate whose fuzz targets reach no unsafe code.
+      public-crash-inputs: false
+  fuzz-glyph_atlas_generator:
+    uses: partsfoundry/crate-workflows/.github/workflows/fuzz.yml@894ab0b3168d3c16732504d09461661967a17da0 # v36
+    with:
+      manifest-path: tools/glyph_atlas_generator/Cargo.toml
+      public-crash-inputs: false

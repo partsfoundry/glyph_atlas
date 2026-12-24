@@ -1,0 +1,59 @@
+name: release
+on:
+  workflow_dispatch:
+    inputs:
+      crate:
+        description: The crate to release.
+        required: true
+        type: choice
+        options: [glyph_atlas, glyph_atlas_generator]
+      version:
+        description: The version to release, matching the crate's manifest (e.g. 0.1.0).
+        required: true
+        type: string
+      dry-run:
+        description: Rehearse without tagging or publishing.
+        type: boolean
+        default: true
+      publish:
+        description: Publish to crates.io after tagging. False tags and stops, with no approval step.
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  # Both crates carry publish = false: each can be tagged and never published.
+  release-glyph_atlas:
+    if: ${{ inputs.crate == 'glyph_atlas' }}
+    permissions:
+      contents: read
+      # The release gate dispatches mutation.yml when the tagged commit has no run of it, and waits
+      # for that run; the dispatch is an Actions write on this repository.
+      actions: write
+      id-token: write
+    uses: partsfoundry/crate-workflows/.github/workflows/release.yml@894ab0b3168d3c16732504d09461661967a17da0 # v36
+    with:
+      manifest-path: crates/glyph_atlas/Cargo.toml
+      version: ${{ inputs.version }}
+      dry-run: ${{ inputs.dry-run }}
+      publish: false
+    secrets:
+      SMELTER_APP_ID: ${{ secrets.SMELTER_APP_ID }}
+      SMELTER_PRIVATE_KEY: ${{ secrets.SMELTER_PRIVATE_KEY }}
+      CRATES_IO_FIRST_PUBLISH_TOKEN: ${{ secrets.CRATES_IO_FIRST_PUBLISH_TOKEN }}
+  release-glyph_atlas_generator:
+    if: ${{ inputs.crate == 'glyph_atlas_generator' }}
+    permissions:
+      contents: read
+      actions: write
+      id-token: write
+    uses: partsfoundry/crate-workflows/.github/workflows/release.yml@894ab0b3168d3c16732504d09461661967a17da0 # v36
+    with:
+      manifest-path: tools/glyph_atlas_generator/Cargo.toml
+      version: ${{ inputs.version }}
+      dry-run: ${{ inputs.dry-run }}
+      publish: false
+    secrets:
+      SMELTER_APP_ID: ${{ secrets.SMELTER_APP_ID }}
+      SMELTER_PRIVATE_KEY: ${{ secrets.SMELTER_PRIVATE_KEY }}
+      CRATES_IO_FIRST_PUBLISH_TOKEN: ${{ secrets.CRATES_IO_FIRST_PUBLISH_TOKEN }}

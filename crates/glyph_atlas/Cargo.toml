@@ -2,8 +2,11 @@
 name = "glyph_atlas"
 version = "0.1.0"
 edition = "2024"
-publish = false     # the default; the allowlist lint holds the exception (crates/publish-allowlist.txt)
-license.workspace = true
+publish = false
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/partsfoundry/glyph_atlas"
+description = "Anti-aliased monospace glyphs as coverage tables, with an integer blend in linear light"
 
 # The anti-aliased font (milestone 142 (a text display good enough that people use it instead of a
 # GUI) increment 3, §104 (the rich-text font is DejaVu Sans Mono, and the palette is Solarized),
@@ -17,7 +20,10 @@ license.workspace = true
 # No dependencies. The fonts' license (Bitstream Vera and Arev, DejaVu's changes public domain) is
 # in vendor/dejavu/LICENSE, and vendor/README.md registers the table as third-party data.
 
-[lints]
-workspace = true
+[lints.rust]
+missing_docs = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+# The model checker sets cfg(kani) and cargo does not know it.
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
 
 [dependencies]

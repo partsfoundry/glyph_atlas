@@ -1,0 +1,28 @@
+name: mutation
+on:
+  schedule:
+    # This repository's own weekday, tried at 08, 10 and 12 UTC. Print the line with
+    # `python3 helpers/mutation_plan.py schedule <repository name>` in the template checkout.
+    - cron: '29 8,10,12 * * 5'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mutation-glyph_atlas:
+    # issues: write lets a red run file the crate's issue and a green one close it; without it the
+    # run still runs and the filing ends in a warning.
+    permissions:
+      contents: read
+      issues: write
+    uses: partsfoundry/crate-workflows/.github/workflows/mutation.yml@894ab0b3168d3c16732504d09461661967a17da0 # v36
+    with:
+      manifest-path: crates/glyph_atlas/Cargo.toml
+  mutation-glyph_atlas_generator:
+    # issues: write lets a red run file the crate's issue and a green one close it; without it the
+    # run still runs and the filing ends in a warning.
+    permissions:
+      contents: read
+      issues: write
+    uses: partsfoundry/crate-workflows/.github/workflows/mutation.yml@894ab0b3168d3c16732504d09461661967a17da0 # v36
+    with:
+      manifest-path: tools/glyph_atlas_generator/Cargo.toml

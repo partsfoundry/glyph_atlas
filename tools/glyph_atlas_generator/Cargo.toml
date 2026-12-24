@@ -3,16 +3,23 @@
 # dependencies, and keeping them in their own lockfile keeps them out of the graph any shipped
 # program is built from. `script/lint`, `script/fmt` and `cargo xtask test` reach this tool by
 # --manifest-path, and `script/supply-chain` finds its lockfile on its own.
-[workspace]
-
 # Name: provisional. Considered `glyph_atlas_builder` (a builder reads as a Rust builder type) and
 # `font_rasteriser` (says how, not what it makes). calef names things.
 [package]
 name = "glyph_atlas_generator"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.85"
 license = "MIT OR Apache-2.0"
+repository = "https://github.com/partsfoundry/glyph_atlas"
+description = "Renders the coverage tables of glyph_atlas from the DejaVu Sans Mono faces"
 publish = false
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+# The model checker sets cfg(kani) and cargo does not know it.
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
 
 # Turns vendor/dejavu's four TrueType faces into the coverage tables `crates/glyph_atlas` ships
 # (milestone 142 (a text display good enough that people use it instead of a GUI) increment 3). The

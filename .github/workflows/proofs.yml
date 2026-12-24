@@ -1,0 +1,25 @@
+name: proofs
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+  # A merge queue asks the required checks to report on the commit it built, and a workflow
+  # without this trigger starts no run for the entry.
+  merge_group:
+    types: [checks_requested]
+  # The push on main is what the release gate reads.
+  push:
+    branches: [main]
+  # For a push event GitHub lost: a dispatch on main runs the same jobs at the same commit, and the
+  # release gate accepts it there and on no other branch.
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proofs-glyph_atlas:
+    uses: partsfoundry/crate-workflows/.github/workflows/proofs.yml@894ab0b3168d3c16732504d09461661967a17da0 # v36
+    with:
+      manifest-path: crates/glyph_atlas/Cargo.toml
+  proofs-glyph_atlas_generator:
+    uses: partsfoundry/crate-workflows/.github/workflows/proofs.yml@894ab0b3168d3c16732504d09461661967a17da0 # v36
+    with:
+      manifest-path: tools/glyph_atlas_generator/Cargo.toml

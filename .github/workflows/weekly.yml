@@ -1,0 +1,29 @@
+name: weekly
+on:
+  schedule:
+    - cron: '30 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  weekly-glyph_atlas:
+    # issues: write lets the job file and close its issues.
+    permissions:
+      contents: read
+      issues: write
+    uses: partsfoundry/crate-workflows/.github/workflows/weekly.yml@894ab0b3168d3c16732504d09461661967a17da0 # v36
+    with:
+      manifest-path: crates/glyph_atlas/Cargo.toml
+    secrets:
+      SETTINGS_TOKEN: ${{ secrets.SETTINGS_TOKEN }}
+  weekly-glyph_atlas_generator:
+    # issues: write lets the job file and close its issues.
+    permissions:
+      contents: read
+      issues: write
+    uses: partsfoundry/crate-workflows/.github/workflows/weekly.yml@894ab0b3168d3c16732504d09461661967a17da0 # v36
+    with:
+      manifest-path: tools/glyph_atlas_generator/Cargo.toml
+      # The settings drift is the repository's, and the first call reads it. The stranger cadence
+      # is the crate's own, and this one passes over itself because it may not be published.
+      settings-drift: false
