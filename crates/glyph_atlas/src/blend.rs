@@ -10,8 +10,9 @@ use crate::SRGB_TO_LINEAR;
 ///
 /// Integer only, and the way back searches the same table, so no second table can disagree with
 /// the first. The mix is in linear light because sRGB codes are not proportional to light: mixing
-/// the codes would make light text on a dark ground look bolder than its outline, and dark text on
-/// light look thinner. Half coverage of white on black is half the light, which is code 188.
+/// the codes would make light text on a dark ground look thinner than its outline, and dark text
+/// on light look bolder. Half coverage of white on black is half the light, which is code 188;
+/// mixing the codes gives 128, which is too dark.
 ///
 /// ```
 /// use glyph_atlas::blend;
