@@ -24,7 +24,7 @@ public domain (the changes that DejaVu made). It is permissive, with these condi
 - A typeface may be sold as part of a larger software package, but not by itself.
 - A modified font may not have "Bitstream", "Vera", "Tavmjong Bah" or "Arev" in its name.
 - The names of Gnome, the Gnome Foundation, Bitstream Inc. and Tavmjong Bah may not be used to
-  advertise the fonts without written permission.
+  advertise or otherwise promote the fonts without prior written permission.
 
 The tables are a rendering of the fonts, and none of those names is in the name of a table. This
 repository keeps the notices with the tables all the same, and a program that ships the tables
