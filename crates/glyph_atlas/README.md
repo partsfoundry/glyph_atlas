@@ -58,5 +58,10 @@ Rust 1.85. Check it with `rustup toolchain install 1.85 --profile minimal`, then
 
 ## License
 
-Licensed under either of the MIT license (`LICENSE-MIT`) or the Apache License, Version 2.0
+The code is under either of the MIT license (`LICENSE-MIT`) or the Apache License, Version 2.0
 (`LICENSE-APACHE`), at your option.
+
+The coverage tables are a rendering of the DejaVu fonts and are under the license of those fonts,
+not under the two above: [`THIRD-PARTY-NOTICES.md`](../../THIRD-PARTY-NOTICES.md). Keep that notice
+with every copy of the tables. [The provenance of the fonts](../../docs/dejavu.md) lists the
+conditions.

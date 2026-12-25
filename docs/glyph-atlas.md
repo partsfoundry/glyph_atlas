@@ -19,9 +19,9 @@ regenerating it give the same bytes? The test in `tests/regenerate.rs` asks exac
 
 `blend` takes each channel to linear light through `SRGB_TO_LINEAR`, mixes it there, and brings it
 back to the nearest sRGB (standard red green blue) code. Mixing the codes directly would make light
-text on a dark ground look bolder than its outline, and dark text on light look thinner, because
+text on a dark ground look thinner than its outline, and dark text on light look bolder, because
 the codes are not proportional to light. Half coverage of white on black is half the light, which
-is code 188, not code 128.
+is code 188. Mixing the codes gives 128, which is too dark.
 
 The arithmetic is integer only. The table is a `const`, and the way back is a search of the same
 table, so no second table can disagree with the first.

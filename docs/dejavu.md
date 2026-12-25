@@ -18,9 +18,17 @@ without a rename. It has no true italic, so the italic table is its Oblique face
 ## License
 
 The license is Bitstream Vera's (the outlines), Arev's (glyphs that Tavmjong Bah added), and the
-public domain (the changes that DejaVu made). It is permissive, with one condition a reader should
-know: a modified font may not keep the "Bitstream" or "Vera" names. The tables are a rendering, not
-a font, and carry neither name. The full text is in
+public domain (the changes that DejaVu made). It is permissive, with these conditions:
+
+- Every copy of a typeface carries the copyright and trademark notices and the permission notice.
+- A typeface may be sold as part of a larger software package, but not by itself.
+- A modified font may not have "Bitstream", "Vera", "Tavmjong Bah" or "Arev" in its name.
+- The names of Gnome, the Gnome Foundation, Bitstream Inc. and Tavmjong Bah may not be used to
+  advertise or otherwise promote the fonts without prior written permission.
+
+The tables are a rendering of the fonts, and none of those names is in the name of a table. This
+repository keeps the notices with the tables all the same, and a program that ships the tables
+should too. The full text, which governs, is in
 [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md).
 
 ## Checksums
