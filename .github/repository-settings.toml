@@ -1,0 +1,3 @@
+profile = "unpublished-crate"
+description = "DejaVu Sans Mono at a 14x26 cell as four coverage tables, with the cell geometry and an integer linear-light color blend, no_std and with no dependencies"
+topics = ["font", "framebuffer", "terminal"]
