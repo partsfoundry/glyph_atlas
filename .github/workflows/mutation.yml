@@ -14,7 +14,7 @@ jobs:
     permissions:
       contents: read
       issues: write
-    uses: partsfoundry/crate-workflows/.github/workflows/mutation.yml@894ab0b3168d3c16732504d09461661967a17da0 # v36
+    uses: partsfoundry/crate-workflows/.github/workflows/mutation.yml@a17ba52b6c3e8173e6ef4c0b7d52807f0c43752b # v41
     with:
       manifest-path: crates/glyph_atlas/Cargo.toml
   mutation-glyph_atlas_generator:
@@ -23,6 +23,6 @@ jobs:
     permissions:
       contents: read
       issues: write
-    uses: partsfoundry/crate-workflows/.github/workflows/mutation.yml@894ab0b3168d3c16732504d09461661967a17da0 # v36
+    uses: partsfoundry/crate-workflows/.github/workflows/mutation.yml@a17ba52b6c3e8173e6ef4c0b7d52807f0c43752b # v41
     with:
       manifest-path: tools/glyph_atlas_generator/Cargo.toml
